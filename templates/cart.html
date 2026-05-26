@@ -1,0 +1,151 @@
+<!-- REPLACE FULL cart.html WITH THIS -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🍔 Foodie
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/favorites">
+                Favorites ❤️
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Heading -->
+
+    <div class="heading">
+
+        <h1>🛒 Your Cart</h1>
+
+        <p>Your selected delicious food 😄</p>
+
+    </div>
+
+    <!-- Cart Items -->
+
+    <div class="menu-container">
+
+        {% for item in cart_items %}
+
+        <div class="food-card">
+
+            <img src="{{ item.image }}"
+                 alt="Food">
+
+            <div class="card-content">
+
+                <h2>{{ item.name }}</h2>
+
+                <p>{{ item.description }}</p>
+
+                <p class="rating">
+                    {{ item.rating }}
+                </p>
+
+                <div class="bottom">
+
+                    <div class="quantity-box">
+
+                        <a href="/decrease/{{ item.id }}">
+                            <button>-</button>
+                        </a>
+
+                        <span class="quantity">
+                            {{ item.quantity }}
+                        </span>
+
+                        <a href="/increase/{{ item.id }}">
+                            <button>+</button>
+                        </a>
+
+                    </div>
+
+                    <h3>
+                        ₹{{ item.price * item.quantity }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Address Form -->
+
+    <div class="address-container">
+
+        <h2>📍 Delivery Address</h2>
+
+        <form action="/place-order" method="POST">
+
+            <input type="text"
+                   name="fullname"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="text"
+                   name="phone"
+                   placeholder="Phone Number"
+                   required>
+
+            <textarea name="address"
+                      placeholder="Enter Full Address"
+                      required></textarea>
+
+            <input type="text"
+                   name="city"
+                   placeholder="City"
+                   required>
+
+            <input type="text"
+                   name="pincode"
+                   placeholder="Pincode"
+                   required>
+
+            <h2>Total Bill: ₹{{ total }}</h2>
+
+            <button class="order-btn"
+                    type="submit">
+
+                Place Order
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

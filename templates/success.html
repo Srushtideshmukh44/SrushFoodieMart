@@ -1,0 +1,66 @@
+<!-- REPLACE FULL success.html WITH THIS -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Order Success</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="success-container">
+
+        <h1>🎉 Order Placed Successfully!</h1>
+
+        <p>Your delicious food is on the way 😄</p>
+
+        <div class="order-details">
+
+            <h2>📍 Delivery Details</h2>
+
+            <p>
+                <strong>Name:</strong>
+                {{ order.fullname }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ order.phone }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ order.address }}
+            </p>
+
+            <p>
+                <strong>City:</strong>
+                {{ order.city }}
+            </p>
+
+            <p>
+                <strong>Pincode:</strong>
+                {{ order.pincode }}
+            </p>
+
+        </div>
+
+        <a href="/">
+
+            <button>
+                Back To Home
+            </button>
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

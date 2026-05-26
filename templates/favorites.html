@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Favorites</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ❤️ Favorites
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/cart">Cart 🛒</a>
+
+        </div>
+
+    </nav>
+
+    <!-- Heading -->
+
+    <div class="heading">
+
+        <h1>❤️ Your Favorite Foods</h1>
+
+        <p>Foods you loved the most 😄</p>
+
+    </div>
+
+    <!-- Favorite Cards -->
+
+    <div class="menu-container">
+
+        {% for item in wishlist %}
+
+        <div class="food-card">
+
+            <img src="{{ item.image }}"
+                 alt="Food">
+
+            <div class="card-content">
+
+                <h2>{{ item.name }}</h2>
+
+                <p>{{ item.description }}</p>
+
+                <p class="rating">
+                    {{ item.rating }}
+                </p>
+
+                <div class="bottom">
+
+                    <span>
+                        ₹{{ item.price }}
+                    </span>
+
+                    <a href="/add-to-cart/{{ item.id }}">
+                        <button>Add</button>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
